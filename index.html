@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Didar ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #789879;
+  --dark: #47684b;
+  --light: #eff6ed;
+  --pale: #f8faf6;
+  --white: #ffffff;
+  --text: #425447;
+  --muted: #91a091;
+  --border: #e4ede2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--pale);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 30px 20px 45px;
+  animation: appear .4s ease;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.container {
+  width: 100%;
+  max-width: 460px;
+  margin: auto;
+}
+
+.brand {
+  text-align: center;
+  font-family: 'Quicksand', sans-serif;
+  color: var(--dark);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
+}
+
+.brand span {
+  color: #a5c2a1;
+}
+
+.eyebrow {
+  color: var(--green);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 32px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--dark);
+  margin-bottom: 9px;
+}
+
+h2 {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 24px;
+  text-align: center;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 27px;
+}
+
+.kz {
+  display: block;
+  color: #9baa96;
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+.hero {
+  text-align: center;
+  background: white;
+  border: 1px solid var(--border);
+  padding: 32px 22px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #6a90610c;
+}
+
+.bear {
+  font-size: 78px;
+  margin: 14px 0 20px;
+}
+
+.hero p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #809080;
+  margin: 18px 0 24px;
+}
+
+.btn {
+  width: 100%;
+  border: 0;
+  border-radius: 15px;
+  padding: 15px 20px;
+  background: var(--green);
+  color: white;
+  font-weight: 800;
+  font-size: 15px;
+  transition: .2s;
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+.btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.btn.secondary {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--dark);
+  margin-top: 10px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 19px;
+  margin-bottom: 15px;
+}
+
+.question {
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+
+input, textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #fbfdf9;
+  padding: 13px 14px;
+  color: var(--text);
+  outline: none;
+  font-size: 14px;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+input:focus, textarea:focus {
+  border-color: #a5c2a1;
+}
+
+.progress {
+  width: 100%;
+  height: 5px;
+  background: #e7eee5;
+  border-radius: 10px;
+  margin-bottom: 23px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  width: 33%;
+  background: var(--green);
+  transition: .3s;
+}
+
+.snacks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.snack {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  padding: 20px 10px;
+  text-align: center;
+  color: var(--text);
+  transition: .2s;
+}
+
+.snack.selected {
+  border: 2px solid var(--green);
+  background: #f0f7ed;
+}
+
+.snack .emoji {
+  font-size: 43px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.snack strong {
+  font-size: 14px;
+  color: var(--dark);
+}
+
+.snack small {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+  font-size: 11px;
+}
+
+.wish-box {
+  text-align: center;
+  background: #edf5e9;
+  border-radius: 20px;
+  padding: 25px 18px;
+  margin: 15px 0 20px;
+}
+
+.wish-box .emoji {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.wish-box h2 {
+  font-size: 21px;
+}
+
+.wish-box p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #57745b;
+  margin-top: 12px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: #a2b09e;
+  margin-top: 28px;
+}
+
+.notice {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  margin: 12px 0;
+}
+
+.letter-icon {
+  font-size: 54px;
+  text-align: center;
+  margin: 15px;
+}
+
+@media(max-width:380px) {
+  h1 {font-size:28px;}
+  .page {padding:22px 15px 35px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: WELCOME -->
+<section class="page active" id="welcome">
+<div class="container">
+
+<div class="brand">HAPPY DIDAR <span>♡</span></div>
+
+<div class="hero">
+<div class="eyebrow">A LITTLE GARDEN OF HAPPINESS</div>
+
+<div class="bear">🧸🌿</div>
+
+<h1>Hey, you!</h1>
+<span class="kz">Сәлем, жаным!</span>
+
+<p>
+I made this little place just for you.
+A place where you can take a breath,
+feel loved, and find a little happiness.
+<span class="kz">Бұл кішкентай әлем тек сен үшін.</span>
+</p>
+
+<button class="btn" onclick="showPage('questions')">
+Let's get started ♡
+<span class="kz" style="color:white">Бастайық!</span>
+</button>
+
+<div class="footer">Made with love, just for you ♡</div>
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 2: QUESTIONS -->
+<section class="page" id="questions">
+<div class="container">
+
+<div class="brand">HAPPY DIDAR <span>♡</span></div>
+
+<div class="eyebrow">A LITTLE CHECK-IN · 01</div>
+<h1>How are you today?</h1>
+<span class="kz" style="text-align:center">Бүгін көңіл-күйің қалай?</span>
+
+<p class="subtitle">Tell me a little about your day.</p>
+
+<div class="progress"><div id="progressBar"></div></div>
+
+<div class="card">
+<div class="question">
+01. How are you feeling today?
+<span class="kz">Бүгін өзіңді қалай сезініп тұрсың?</span>
+</div>
+<textarea id="feeling" placeholder="Tell me how your day went..."></textarea>
+</div>
+
+<div class="card">
+<div class="question">
+02. What are your plans for tomorrow?
+<span class="kz">Ертең қандай жоспарың бар?</span>
+</div>
+<textarea id="tomorrow" placeholder="Anything exciting planned?"></textarea>
+</div>
+
+<div class="card">
+<div class="question">
+03. Who do you miss the most right now?
+<span class="kz">Қазір кімді қатты сағынып жүрсің?</span>
+</div>
+<input id="missing" type="text" placeholder="Someone special...?">
+</div>
+
+<p class="notice">Please answer all three questions to continue ♡</p>
+<span class="kz" style="text-align:center;margin-bottom:15px">
+Жалғастыру үшін үш сұраққа да жауап бер.
+</span>
+
+<button class="btn" id="continueBtn" onclick="continueQuestions()" disabled>
+Continue ♡
+</button>
+
+<button class="btn secondary" onclick="showPage('welcome')">
+Go back
+</button>
+
+</div>
+</section>
+
+
+<!-- PAGE 3: SNACKS -->
+<section class="page" id="snacks">
+<div class="container">
+
+<div class="brand">HAPPY DIDAR <span>♡</span></div>
+
+<div class="eyebrow">A LITTLE TREAT · 02</div>
+<h1>Pick your happiness!</h1>
+<span class="kz" style="text-align:center">
+Өзіңе тәтті сыйлық таңда!
+</span>
+
+<p class="subtitle">
+Choose one little treat. There's a message waiting for you.
+<span class="kz">Сені кішкентай тілек күтіп тұр.</span>
+</p>
+
+<div class="snacks">
+
+<button class="snack" onclick="chooseSnack('Cupcake')">
+<span class="emoji">🧁</span>
+<strong>Cupcake</strong>
+<small>Sweet little love</small>
+</button>
+
+<button class="snack" onclick="chooseSnack('Donut')">
+<span class="emoji">🍩</span>
+<strong>Donut</strong>
+<small>A happy day</small>
+</button>
+
+<button class="snack" onclick="chooseSnack('Macaron')">
+<span class="emoji">🍪</span>
+<strong>Macaron</strong>
+<small>Stay sweet</small>
+</button>
+
+<button class="snack" onclick="chooseSnack('Cake')">
+<span class="emoji">🍰</span>
+<strong>Little cake</strong>
+<small>You're special</small>
+</button>
+
+<button class="snack" onclick="chooseSnack('Candy')">
+<span class="emoji">🍬</span>
+<strong>Candy</strong>
+<small>A little sunshine</small>
+</button>
+
+<button class="snack" onclick="chooseSnack('Matcha')">
+<span class="emoji">🍵</span>
+<strong>Matcha</strong>
+<small>Take a rest</small>
+</button>
+
+</div>
+
+<div id="wishArea" style="display:none">
+<div class="wish-box">
+<div class="emoji" id="wishEmoji">🧁</div>
+<h2 id="wishTitle">A little wish for you</h2>
+<p id="wishText"></p>
+<span class="kz" id="wishKz"></span>
+</div>
+
+<button class="btn" onclick="showPage('letter')">
+One more thing... ♡
+<span class="kz" style="color:white">Тағы бір нәрсе...</span>
+</button>
+</div>
+
+<button class="btn secondary" onclick="showPage('questions')">
+Go back
+</button>
+
+</div>
+</section>
+
+
+<!-- PAGE 4: LETTER -->
+<section class="page" id="letter">
+<div class="container">
+
+<div class="brand">HAPPY DIDAR <span>♡</span></div>
+
+<div class="eyebrow">A LITTLE LETTER · 03</div>
+
+<div class="letter-icon">💌</div>
+
+<h1>A message for Cartoon?</h1>
+<span class="kz" style="text-align:center">
+Cartoon-ға хабарлама жазғың келе ме?
+</span>
+
+<p class="subtitle">
+You can tell me anything. I'll be happy to read it.
+<span class="kz">Маған кез келген нәрсені жаза аласың.</span>
+</p>
+
+<div class="card">
+<div class="question">
+Dear Cartoon,
+<span class="kz">Қымбатты Cartoon,</span>
+</div>
+<textarea id="letterText" placeholder="Hey Cartoon, I just wanted to say..."></textarea>
+</div>
+
+<button class="btn" onclick="sendLetter()">
+Send a little message ♡
+<span class="kz" style="color:white">Хабарлама жіберу</span>
+</button>
+
+<button class="btn secondary" onclick="showPage('snacks')">
+Go back
+</button>
+
+</div>
+</section>
+
+
+<!-- PAGE 5: THANK YOU -->
+<section class="page" id="thanks">
+<div class="container">
+
+<div class="brand">HAPPY DIDAR <span>♡</span></div>
+
+<div class="hero">
+<div class="bear">🐻🌷</div>
+
+<div class="eyebrow">A LITTLE REMINDER</div>
+
+<h1>Thank you for today!</h1>
+<span class="kz">Бүгінгі күніңе рақмет!</span>
+
+<p>
+No matter how your day went,
+I hope tomorrow will be a little kinder to you.
+Please take care of yourself,
+eat well, and don't forget to smile.
+
+<span class="kz">
+Күнің қалай өтсе де, ертеңгі күнің жақсы болсын.
+Өзіңе қамқор бол, жақсы тамақтан және күлуді ұмытпа.
+</span>
+</p>
+
+<h2 style="font-size:20px">I'm thinking of you ♡</h2>
+<span class="kz">Сені ойлап жүрмін.</span>
+
+<p>See you again, little sunshine!</p>
+<span class="kz">Кездескенше, күнім!</span>
+
+<button class="btn" onclick="restart()">
+Back to the beginning ♡
+</button>
+
+<div class="footer">A little happiness, made with love.</div>
+</div>
+</div>
+</section>
+
+
+<script>
+
+// =====================================
+// GOOGLE APPS SCRIPT WEB APP URL
+// =====================================
+
+const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+// =====================================
+// USER DATA
+// =====================================
+
+const userData = {
+  feeling: "",
+  tomorrow: "",
+  missing: "",
+  snack: "",
+  wish: "",
+  letter: ""
+};
+
+let snackSelected = false;
+
+// =====================================
+// SEND DATA TO GOOGLE SHEETS
+// =====================================
+
+async function saveData(eventName) {
+
+  if (!SCRIPT_URL.startsWith("https://script.google.com/")) {
+    alert("Please add your Google Apps Script URL first!");
+    return;
+  }
+
+  const payload = {
+    ...userData,
+    event: eventName
+  };
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    return true;
+
+  } catch (error) {
+    console.error("Save error:", error);
+    return false;
+  }
+}
+
+// =====================================
+// PAGE NAVIGATION
+// =====================================
+
+function showPage(pageId) {
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+// =====================================
+// THREE REQUIRED QUESTIONS
+// =====================================
+
+const questionInputs = [
+  "feeling",
+  "tomorrow",
+  "missing"
+];
+
+questionInputs.forEach(id => {
+
+  document.getElementById(id).addEventListener("input", () => {
+
+    userData[id] = document.getElementById(id).value.trim();
+
+    const completed = questionInputs.filter(
+      key => document.getElementById(key).value.trim() !== ""
+    ).length;
+
+    document.getElementById("progressBar").style.width =
+      (completed / 3 * 100) + "%";
+
+    document.getElementById("continueBtn").disabled =
+      completed !== 3;
+  });
+
+});
+
+async function continueQuestions() {
+
+  const allAnswered = questionInputs.every(
+    id => document.getElementById(id).value.trim() !== ""
+  );
+
+  if (!allAnswered) {
+    alert("Please answer all three questions first ♡");
+    return;
+  }
+
+  await saveData("Questions Completed");
+
+  showPage("snacks");
+}
+
+// =====================================
+// SNACKS AND WISHES
+// =====================================
+
+const wishes = {
+
+  Cupcake: {
+    emoji: "🧁",
+    title: "Get well soon, sweetheart!",
+    en: "I hope you feel better soon. Don't forget to eat well, take your medicine if needed, and smile a little more. Sending you a big hug!",
+    kz: "Тезірек сауығып кет! Жақсы тамақтануды ұмытпа, қажет болса дәріңді іш және көбірек күл. Саған үлкен құшақ!"
+  },
+
+  Donut: {
+    emoji: "🍩",
+    title: "Have a beautiful tomorrow!",
+    en: "Don't forget to enjoy your life tomorrow. Take things slowly, find little reasons to smile, and make the day yours!",
+    kz: "Ертең өмірден ләззат алуды ұмытпа. Асықпа, күлуге кішкентай себептер тап және күніңді бақытты өткіз!"
+  },
+
+  Macaron: {
+    emoji: "🍪",
+    title: "You're doing great!",
+    en: "Even if things feel difficult, I'm proud of you. You're trying your best, and that is already something wonderful.",
+    kz: "Қиын болса да, сенің талпынысыңа ризамын. Қолыңнан келгенін жасап жүрсің, бұл өз алдына керемет!"
+  },
+
+  Cake: {
+    emoji: "🍰",
+    title: "Don't forget to eat!",
+    en: "Please eat your meals on time, drink enough water, and take good care of yourself. Your health matters!",
+    kz: "Уақтылы тамақтануды, жеткілікті су ішуді және өзіңе күтім жасауды ұмытпа. Денсаулығың маңызды!"
+  },
+
+  Candy: {
+    emoji: "🍬",
+    title: "Sending you lots of love!",
+    en: "I hope something unexpectedly wonderful happens to you today. You deserve happiness, kindness, and all the good things.",
+    kz: "Бүгін сені күтпеген керемет нәрсе қуантсын. Сен бақытқа, мейірімге және барлық жақсылыққа лайықсың."
+  },
+
+  Matcha: {
+    emoji: "🍵",
+    title: "Take a little break!",
+    en: "You've been doing enough. It's okay to rest, breathe, and do nothing for a while. Don't be too hard on yourself.",
+    kz: "Сен қолыңнан келгенін жасап жүрсің. Демалуға, тыныс алуға және біраз уақыт ештеңе істемеуге болады. Өзіңе тым қатал болма."
+  }
+
+};
+
+async function chooseSnack(name) {
+
+  const wish = wishes[name];
+
+  userData.snack = name;
+  userData.wish = wish.en;
+
+  document.querySelectorAll(".snack").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+
+  const buttons = document.querySelectorAll(".snack");
+
+  buttons.forEach(btn => {
+    if (btn.querySelector("strong").textContent.includes(
+      name === "Cake" ? "Little cake" : name
+    )) {
+      btn.classList.add("selected");
+    }
+  });
+
+  document.getElementById("wishEmoji").textContent = wish.emoji;
+  document.getElementById("wishTitle").textContent = wish.title;
+  document.getElementById("wishText").textContent = wish.en;
+  document.getElementById("wishKz").textContent = wish.kz;
+
+  document.getElementById("wishArea").style.display = "block";
+
+  snackSelected = true;
+
+  await saveData("Snack Selected: " + name);
+
+  document.getElementById("wishArea").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+// =====================================
+// LETTER TO CARTOON
+// =====================================
+
+async function sendLetter() {
+
+  const message = document.getElementById("letterText").value.trim();
+
+  if (!snackSelected) {
+    alert("Please choose a little treat first ♡");
+    showPage("snacks");
+    return;
+  }
+
+  if (!message) {
+    alert("Write a little something first ♡");
+    return;
+  }
+
+  userData.letter = message;
+
+  await saveData("Letter Sent");
+
+  showPage("thanks");
+}
+
+// =====================================
+// RESTART
+// =====================================
+
+function restart() {
+
+  Object.keys(userData).forEach(key => {
+    userData[key] = "";
+  });
+
+  questionInputs.forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  document.getElementById("letterText").value = "";
+
+  document.getElementById("progressBar").style.width = "0%";
+  document.getElementById("continueBtn").disabled = true;
+
+  document.querySelectorAll(".snack").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+
+  document.getElementById("wishArea").style.display = "none";
+
+  snackSelected = false;
+
+  showPage("welcome");
+}
+
+</script>
+
+</body>
+</html>
